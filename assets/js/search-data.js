@@ -23,6 +23,13 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/working_papers/";
           },
+        },{id: "nav-software",
+          title: "Software",
+          description: "R packages that implement the methods in my papers.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/software/";
+          },
         },{id: "nav-cv",
           title: "CV",
           description: "",
