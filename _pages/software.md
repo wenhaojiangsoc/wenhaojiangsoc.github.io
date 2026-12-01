@@ -22,7 +22,7 @@ nav_order: 4
   }
   .pkg .logo {
     flex: 0 0 auto;
-    width: 92px;
+    width: 108px;
     height: auto;
   }
   .pkg .tagline {
@@ -57,7 +57,7 @@ nav_order: 4
       gap: 0.75rem;
     }
     .pkg .logo {
-      width: 80px;
+      width: 88px;
     }
   }
 </style>
