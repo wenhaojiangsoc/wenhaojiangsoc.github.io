@@ -25,12 +25,6 @@ nav_order: 4
     width: 120px;
     height: auto;
   }
-  .pkg .name {
-    font-size: 1.15rem;
-    font-weight: bolder;
-    margin: 0 0 0.25rem;
-    text-align: left;
-  }
   .pkg .tagline {
     margin: 0 0 0.5rem;
     text-align: left;
@@ -71,8 +65,7 @@ nav_order: 4
 <div class="pkg">
   <img class="logo" src="{{ '/assets/img/cohortDD/logo.svg' | relative_url }}" alt="cohortDD logo">
   <div>
-    <p class="name">cohortDD</p>
-    <p class="tagline">Cohort Discontinuity Design: the effect of a dated event on each birth cohort, from repeated cross-sectional surveys.</p>
+    <p class="tagline">cohortDD implements the Cohort Discontinuity Design, which estimates the effect of a dated event on each birth cohort from repeated cross-sectional surveys.</p>
     <p class="meta">R package &middot; version 0.2.0 &middot; with Nicholas Mark and Lawrence L. Wu</p>
     <div class="links">
       <a href="{% post_url 2026-11-30-cohortdd %}">Overview</a>
