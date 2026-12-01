@@ -66,7 +66,7 @@ nav_order: 4
   <img class="logo" src="{{ '/assets/img/cohortDD/logo.svg' | relative_url }}" alt="cohortDD logo">
   <div>
     <p class="tagline">cohortDD implements the Cohort Discontinuity Design, which estimates the effect of a dated event on each birth cohort from repeated cross-sectional surveys.</p>
-    <p class="meta">R package &middot; version 0.2.1 &middot; with Nicholas Mark and Lawrence L. Wu</p>
+    <p class="meta">R package &middot; version 0.2.2 &middot; with Nicholas Mark and Lawrence L. Wu</p>
     <div class="links">
       <a href="{% post_url 2026-11-30-cohortdd %}">Overview</a>
       <a href="https://wenhaojiangsoc.github.io/cohortDD/">Documentation</a>
