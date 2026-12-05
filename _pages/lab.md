@@ -3,7 +3,7 @@ layout: page
 permalink: /lab/
 title: Lab
 description: The Work, Place, and Time Lab studies how inequality is organized through work, physical space, and time.
-nav: true
+nav: false
 nav_order: 8
 ---
 
