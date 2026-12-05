@@ -1,0 +1,11 @@
+# Projects shown on the Lab page (_pages/lab.md), one card each, in this order.
+# `page` is the project's own page (in _pages/lab/); `links` are extra buttons on the card.
+projects:
+  - title: Disaster Thresholds and Unequal Recovery
+    image: /assets/lab/disaster-atlas/thumb.png
+    tagline: Does a race-neutral rule for federal disaster designation shape local housing wealth, and for whom?
+    meta: With Duke undergraduate research assistants &middot; data collection in progress
+    page: /lab/disaster-thresholds/
+    links:
+      - label: Atlas
+        url: /assets/lab/disaster-atlas/
