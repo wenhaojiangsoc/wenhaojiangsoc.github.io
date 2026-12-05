@@ -51,13 +51,6 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/blog/";
           },
-        },{id: "nav-lab",
-          title: "Lab",
-          description: "The Work, Place, and Time Lab studies how inequality is organized through work, physical space, and time.",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/lab/";
-          },
         },{id: "books-the-godfather",
           title: 'The Godfather',
           description: "",
