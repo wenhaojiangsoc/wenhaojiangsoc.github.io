@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disaster Threshold Atlas</title>
+<style>
+  /* Embedded on /lab/. Matches the site: white ground, Duke blue (#00539b), plain sans-serif. */
+  * { box-sizing: border-box; }
+  :root { --bg: #fff; --ink: #212529; --muted: #6c757d; --off: #eceff1; --edge: #dee2e6; }
+  :root.dark { --bg: #1c1c1d; --ink: #e8e8e8; --muted: #a0a0a0; --off: #333; --edge: #444; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 sans-serif; }
+  .ctl { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0 0 0.6rem; }
+  .ctl button { font: inherit; font-size: 0.85rem; padding: 0.2rem 0.75rem; border: 1px solid #00539b; border-radius: 999px;
+    background: transparent; color: #4a8fd0; cursor: pointer; }
+  .ctl button[aria-pressed="true"] { background: #00539b; color: #fff; }
+  .fig { position: relative; aspect-ratio: 1.6; min-height: 240px; }
+  .fig svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  path.c { stroke: var(--bg); stroke-width: 0.3; }
+  path.c.on:hover { stroke: var(--ink); stroke-width: 1; }
+  .key { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; font-size: 0.8rem; color: var(--muted); margin-top: 0.3rem; }
+  .key i { display: inline-block; width: 0.8rem; height: 0.8rem; margin-right: 0.3rem; vertical-align: -1px; }
+  .tip { position: absolute; display: none; pointer-events: none; background: var(--bg); border: 1px solid var(--edge); border-radius: 4px;
+    padding: 0.5rem 0.6rem; font-size: 0.8rem; line-height: 1.35; width: 230px; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+  .tip table { width: 100%; border-collapse: collapse; margin-top: 0.2rem; }
+  .tip td + td { text-align: right; white-space: nowrap; }
+  .status { font-size: 0.8rem; color: var(--muted); margin: 0.2rem 0 0; }
+</style>
+</head>
+<body>
+<div class="ctl" role="group" aria-label="Map layer">
+  <button id="m-x" aria-pressed="true">Damage against the threshold</button>
+  <button id="m-b" aria-pressed="false">Black population share</button>
+</div>
+<div class="fig" id="fig"><svg id="map" role="img" aria-label="Map of US counties in FEMA Public Assistance requests"></svg><div class="tip" id="tip"></div></div>
+<div class="key" id="key"></div>
+<p class="status" id="status">Loading county map…</p>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script>
+{
+  const svg = d3.select("#map"), fig = document.getElementById("fig"), tip = document.getElementById("tip");
+  const key = document.getElementById("key"), status = document.getElementById("status");
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const W1 = 0.36;  // "just" above or below: within 0.36 log points of the threshold
+  const cats = [["Well below", "#e3a587"], ["Just below", "#c0392b"], ["Just above", "#00539b"], ["Well above", "#a9c4e0"], ["Not in a request", "var(--off)"]];
+  const sB = d3.scaleSequentialSqrt([0, 0.6], d3.interpolateRgb("#e8eef5", "#00336b"));
+  let feats = [], mode = "x";
+  const cat = p => !p.n_req ? 4 : Math.abs(p.x) < W1 ? (p.x < 0 ? 1 : 2) : (p.x < 0 ? 0 : 3);
+  const fill = p => mode === "x" ? cats[cat(p)][1] : (!p.n_req || p.black == null) ? "var(--off)" : sB(Math.min(p.black, 0.6));
+  function legend() {
+    key.innerHTML = mode === "x"
+      ? cats.map(([l, c]) => `<span><i style="background:${c}"></i>${l}${l.startsWith("Not") ? "" : " the threshold"}</span>`).join("")
+      : [0, .05, .15, .3, .6].map(v => `<span><i style="background:${sB(v)}"></i>${v === .6 ? "60%+" : Math.round(100 * v) + "%"}</span>`).join("") +
+        `<span><i style="background:var(--off)"></i>Not in a request</span>`;
+  }
+  function paint() { svg.selectAll("path.c").attr("fill", d => fill(d.properties)); legend(); }
+  function draw() {
+    if (!feats.length) return;
+    const W = fig.clientWidth, H = fig.clientHeight;
+    const proj = d3.geoIdentity().reflectY(true).fitExtent([[2, 2], [W - 2, H - 2]], { type: "FeatureCollection", features: feats });
+    svg.selectAll("path.c").data(feats).join("path").attr("class", d => d.properties.n_req ? "c on" : "c").attr("d", d3.geoPath(proj));
+    paint();
+  }
+  function show(ev, d) {
+    const p = d.properties;
+    if (!p.n_req) { tip.style.display = "none"; return; }
+    tip.innerHTML = `<b>${esc(p.county)}, ${esc(p.state)}</b><table>
+      <tr><td>Request, incident year</td><td>${esc(p.dr)}, ${esc(p.iyr)}</td></tr>
+      <tr><td>Damage per resident</td><td>$${Number(p.pc).toFixed(2)}</td></tr>
+      <tr><td>Threshold that year</td><td>$${Number(p.indicator).toFixed(2)}</td></tr>
+      <tr><td>Public Assistance</td><td>${p.pa ? "designated" : "not designated"}</td></tr>
+      <tr><td>Black share</td><td>${p.black == null ? "n/a" : (100 * p.black).toFixed(1) + "%"}</td></tr>
+      <tr><td>Requests, 2007–2025</td><td>${esc(p.n_req)}</td></tr></table>`;
+    tip.style.display = "block";
+    const r = fig.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
+    tip.style.left = Math.max(0, Math.min(x + 12, r.width - 236)) + "px";
+    tip.style.top = Math.max(0, Math.min(y + 12, r.height - tip.offsetHeight - 2)) + "px";
+  }
+  svg.on("pointermove", ev => { const d = ev.target.__data__; d ? show(ev, d) : (tip.style.display = "none"); })
+     .on("pointerleave", () => (tip.style.display = "none"));
+  for (const [id, m] of [["m-x", "x"], ["m-b", "b"]]) {
+    document.getElementById(id).addEventListener("click", () => {
+      mode = m;
+      for (const b of document.querySelectorAll(".ctl button")) b.setAttribute("aria-pressed", String(b.id === id));
+      paint();
+    });
+  }
+  const ro = new ResizeObserver(draw); ro.observe(fig);
+  window.addEventListener("message", e => { if (e.data && e.data.theme) document.documentElement.classList.toggle("dark", e.data.theme === "dark"); });
+  const tell = () => parent.postMessage({ atlasHeight: document.body.scrollHeight }, "*");
+  const ro2 = new ResizeObserver(tell); ro2.observe(document.body);
+  fetch("counties.geojson").then(r => r.json()).then(gj => {
+    feats = gj.features;
+    const n = feats.filter(f => f.properties.n_req).length;
+    status.textContent = `${n.toLocaleString()} counties in at least one Public Assistance request, 2007–2025, each shown at its request closest to the threshold. Hover for details.`;
+    draw();
+  }).catch(() => { status.textContent = "The county map could not be loaded."; });
+}
+</script>
+</body>
+</html>
