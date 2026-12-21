@@ -2,7 +2,7 @@
 layout: page
 permalink: /software/
 title: Software
-description: R packages that implement the methods in my papers.
+description: R and Python packages that implement the methods in my papers.
 nav: true
 nav_order: 4
 ---
@@ -72,6 +72,20 @@ nav_order: 4
       <a href="https://wenhaojiangsoc.github.io/cohortDD/">Documentation</a>
       <a href="https://wenhaojiangsoc.github.io/cohortDD/articles/cohortDD.html">Get started</a>
       <a href="https://github.com/wenhaojiangsoc/cohortDD">Source on GitHub</a>
+    </div>
+  </div>
+</div>
+
+<div class="pkg">
+  <img class="logo" src="{{ '/assets/img/interactionVLM/logo.svg' | relative_url }}" alt="interactionVLM logo">
+  <div>
+    <p class="tagline">interactionVLM implements an image-driven measure of social interaction, which judges whether nearby pairs of people in a photograph interact and links them into groups.</p>
+    <p class="meta">Python package &middot; version 1.0.0 &middot; with Bruce Yue Yu and Siwei Cheng</p>
+    <div class="links">
+      <a href="{% post_url 2026-12-21-interactionvlm %}">Overview</a>
+      <a href="https://huggingface.co/wenhaojiangsoc/interactionVLM">Model weights</a>
+      <a href="https://github.com/wenhaojiangsoc/interactionVLM#get-started">Get started</a>
+      <a href="https://github.com/wenhaojiangsoc/interactionVLM">Source on GitHub</a>
     </div>
   </div>
 </div>
