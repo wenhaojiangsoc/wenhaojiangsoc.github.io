@@ -44,7 +44,7 @@ toc:
   }
 </style>
 
-`interactionVLM` is a Python package, written with Bruce Yue Yu and Siwei Cheng, that implements an image-driven measure of micro-level social interaction. This page explains what the method does and shows a minimal example. The source and full instructions are on [GitHub](https://github.com/wenhaojiangsoc/interactionVLM), and the model weights are on [Hugging Face](https://huggingface.co/wenhaojiangsoc/interactionVLM).
+`interactionVLM` is a Python package, written with Yue Yu and Siwei Cheng, that implements an image-driven measure of micro-level social interaction. This page explains what the method does and shows a minimal example. The source and full instructions are on [GitHub](https://github.com/wenhaojiangsoc/interactionVLM), and the model weights are on [Hugging Face](https://huggingface.co/wenhaojiangsoc/interactionVLM).
 
 ## What it does
 
@@ -115,4 +115,4 @@ These scores use the study's own pairs and crops. Detection and pair selection o
 
 ## Reference
 
-Yu, Bruce Yue, Wenhao Jiang, and Siwei Cheng. "Measuring Micro-Level Social Interactions: An Image-Driven Computational Approach." Working paper.
+Yu, Yue, Wenhao Jiang, and Siwei Cheng. "Measuring Micro-Level Social Interactions: An Image-Driven Computational Approach." Working paper.
