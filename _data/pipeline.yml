@@ -30,7 +30,7 @@ projects:
     now: Complete draft; available upon request.
 
   - title: "Detection of Social Interaction through Images"
-    authors: Yue Yu, Wenhao Jiang (equal authorship), and Siwei Cheng
+    authors: '<a href="https://bruceyy.com/">Yue Yu</a>, Wenhao Jiang (equal authorship), and Siwei Cheng'
     stage: drafting
     now: Fine-tuning a vision-language model on 12,000 annotated photo pairs; methods draft in progress.
 

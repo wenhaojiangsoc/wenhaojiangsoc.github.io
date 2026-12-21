@@ -80,7 +80,7 @@ nav_order: 4
   <img class="logo" src="{{ '/assets/img/interactionVLM/logo.svg' | relative_url }}" alt="interactionVLM logo">
   <div>
     <p class="tagline">interactionVLM implements an image-driven measure of social interaction, which judges whether nearby pairs of people in a photograph interact and links them into groups.</p>
-    <p class="meta">Python package &middot; version 1.0.0 &middot; with Yue Yu and Siwei Cheng</p>
+    <p class="meta">Python package &middot; version 1.0.0 &middot; with <a href="https://bruceyy.com/">Yue Yu</a> and Siwei Cheng</p>
     <div class="links">
       <a href="{% post_url 2026-12-21-interactionvlm %}">Overview</a>
       <a href="https://huggingface.co/wenhaojiangsoc/interactionVLM">Model weights</a>
