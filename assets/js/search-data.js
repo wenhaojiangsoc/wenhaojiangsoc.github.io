@@ -25,7 +25,7 @@ ninja.data = [{
           },
         },{id: "nav-software",
           title: "Software",
-          description: "R packages that implement the methods in my papers.",
+          description: "R and Python packages that implement the methods in my papers.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/software/";
